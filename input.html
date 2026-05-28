@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>DOM List Example</title>
+  <title>My To-Do List</title>
 
   <style>
     body {
@@ -45,26 +45,20 @@
 
   <script>
     function addItem() {
-      // Get input value
       const input = document.getElementById("taskInput");
       const text = input.value;
 
-      // Check if input is empty
       if (text.trim() === "") {
         alert("Please enter a task.");
         return;
       }
 
-      // Create new li element
       const li = document.createElement("li");
 
-      // Add text to li
       li.textContent = text;
 
-      // Append li to ul
       document.getElementById("taskList").appendChild(li);
 
-      // Clear input field
       input.value = "";
     }
   </script>
