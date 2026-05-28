@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DOM List Example</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+    }
+
+    input {
+      padding: 8px;
+      width: 220px;
+    }
+
+    button {
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+
+    ul {
+      margin-top: 20px;
+    }
+
+    li {
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>To-Do List</h2>
+
+  <!-- Input Field -->
+  <input type="text" id="taskInput" placeholder="Enter item">
+
+  <!-- Add Button -->
+  <button onclick="addItem()">Add</button>
+
+  <!-- Unordered List -->
+  <ul id="taskList"></ul>
+
+  <script>
+    function addItem() {
+      // Get input value
+      const input = document.getElementById("taskInput");
+      const text = input.value;
+
+      // Check if input is empty
+      if (text.trim() === "") {
+        alert("Please enter a task.");
+        return;
+      }
+
+      // Create new li element
+      const li = document.createElement("li");
+
+      // Add text to li
+      li.textContent = text;
+
+      // Append li to ul
+      document.getElementById("taskList").appendChild(li);
+
+      // Clear input field
+      input.value = "";
+    }
+  </script>
+
+</body>
+</html>
